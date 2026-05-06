@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="profile-card">
+            <div class="avatar">US</div>
+            <p class="profile-email">guest@task.com</p>
+        </div>
+        <nav class="side-nav">
+            <a href="#" onclick="filterTasks('all')"><i class="fas fa-home"></i> Главная</a>
+            <a href="#" onclick="filterTasks('today')"><i class="fas fa-calendar-day"></i> Сегодня</a>
+            <a href="#" onclick="filterTasks('completed')"><i class="fas fa-check"></i> Выполненные</a>
+        </nav>
+    </aside>
+
+    <header class="top-header">
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span class="logo">Tasks</span>
+        </div>
+        <div class="filters">
+            <button id="btn-all" onclick="filterTasks('all')" class="f-btn active">Все</button>
+            <button id="btn-today" onclick="filterTasks('today')" class="f-btn">Сегодня</button>
+            <button id="btn-completed" onclick="filterTasks('completed')" class="f-btn">Готово</button>
+        </div>
+        <button class="add-btn" onclick="openModal()">+ Добавить</button>
+    </header>
+
+    <main class="main-layout">
+        <section class="left-section">
+            <div class="card stat-card">
+                <h3>Прогресс</h3>
+                <div class="circle-wrap">
+                    <svg viewBox="0 0 36 36" class="circle-svg">
+                        <path class="c-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="circleProgress" class="c-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="18" y="20.35" class="c-txt" id="chartPercent">0%</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="card cal-card">
+                <h3 id="calTitle">Апрель 2026</h3>
+                <div class="cal-grid" id="calendarGrid"></div>
+            </div>
+        </section>
+
+        <div class="card mail-card">
+            <h3>Почтовый ящик</h3>
+            <p id="imapCount">Писем в ящике: --</p>
+            <p id="pop3Subject" style="font-size: 0.8em; color: #888;">Последняя тема: --</p>
+            <button onclick="checkMail()" class="f-btn" style="width: 100%; margin-top: 10px; border: 1px solid var(--accent);">
+                <i class="fas fa-sync"></i> Проверить почту
+            </button>
+        </div>
+
+        <section class="right-section">
+            <h2 id="viewTitle">Ваши задачи</h2>
+            <div id="tasksList" class="tasks-grid">
+                </div>
+        </section>
+    </main>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h3>Новая задача</h3>
+            <div class="input-group">
+                <input type="text" id="mTitle" placeholder="Название задачи">
+                <textarea id="mDesc" placeholder="Описание (необязательно)"></textarea>
+                <div class="m-row">
+                    <div class="field">
+                        <label>Срок</label>
+                        <input type="date" id="mDate">
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" id="mEmail" placeholder="example@mail.com">
+                    </div>
+                </div>
+            </div>
+            <div class="m-btns">
+                <button class="cancel" onclick="closeModal()">Отмена</button>
+                <button class="save" onclick="saveTask()">Создать</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

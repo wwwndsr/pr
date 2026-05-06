@@ -1,0 +1,24 @@
+# === .NET / C# ===
+bin/
+obj/
+out/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# === Docker ===
+.dockerignore
+
+postgres_data/
+todo_db_data/
+
+# === OS / System ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Environment & Secrets ===
+*.env
+*.swp
